@@ -1,0 +1,289 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "6944621d8c35493b7de6dfa6",
+  "agent_purpose": "Calculates precise costs and provides itemized pricing breakdown",
+  "description": "Sub-agent that calculates Lyzr platform costs based on architecture design",
+  "response_schema": {
+    "one_time_setup": {
+      "infrastructure": "number",
+      "agents": {
+        "count": "number",
+        "cost_per_agent": "number",
+        "total": "number"
+      },
+      "knowledge_bases": {
+        "count": "number",
+        "cost_per_kb": "number",
+        "total": "number"
+      },
+      "tools": {
+        "count": "number",
+        "cost_per_tool": "number",
+        "total": "number"
+      },
+      "integrations": {
+        "custom_count": "number",
+        "avg_cost": "number",
+        "total": "number"
+      },
+      "total_setup": "number"
+    },
+    "monthly_operational": {
+      "api_calls": {
+        "baseline": "number",
+        "cost_per_call": "number",
+        "total": "number"
+      },
+      "kb_retrievals": {
+        "estimated_monthly": "number",
+        "cost_per_retrieval": "number",
+        "total": "number"
+      },
+      "token_costs": {
+        "gpt5": {
+          "input_tokens": "number",
+          "output_tokens": "number",
+          "total": "number"
+        },
+        "gpt5_mini": {
+          "input_tokens": "number",
+          "output_tokens": "number",
+          "total": "number"
+        },
+        "gpt5_nano": {
+          "input_tokens": "number",
+          "output_tokens": "number",
+          "total": "number"
+        }
+      },
+      "memory_storage": {
+        "gb": "number",
+        "cost_per_gb": "number",
+        "total": "number"
+      },
+      "session_management": {
+        "sessions_monthly": "number",
+        "cost": "number"
+      },
+      "total_monthly_baseline": {
+        "gpt5": "number",
+        "gpt5_mini": "number",
+        "gpt5_nano": "number"
+      }
+    },
+    "model_comparison": [
+      {
+        "model": "string",
+        "monthly_cost": "number",
+        "setup_cost": "number"
+      }
+    ],
+    "recommendations": {
+      "optimal_model": "string",
+      "monthly_estimate_at_100_sessions": "number",
+      "monthly_estimate_at_1000_sessions": "number",
+      "cost_optimization_tips": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "one_time_setup": {
+      "infrastructure": 100,
+      "agents": {
+        "count": 2,
+        "cost_per_agent": 10,
+        "total": 20
+      },
+      "knowledge_bases": {
+        "count": 1,
+        "cost_per_kb": 50,
+        "total": 50
+      },
+      "tools": {
+        "count": 2,
+        "cost_per_tool": 5,
+        "total": 10
+      },
+      "integrations": {
+        "custom_count": 0,
+        "avg_cost": 0,
+        "total": 0
+      },
+      "total_setup": 180
+    },
+    "monthly_operational": {
+      "api_calls": {
+        "baseline": 45000,
+        "cost_per_call": 0.01,
+        "total": 449.0
+      },
+      "kb_retrievals": {
+        "estimated_monthly": 337500,
+        "cost_per_retrieval": 0.05,
+        "total": 16875.0
+      },
+      "token_costs": {
+        "gpt5": {
+          "input_tokens": 40500000,
+          "output_tokens": 20250000,
+          "total": 12150.0
+        },
+        "gpt5_mini": {
+          "input_tokens": 40500000,
+          "output_tokens": 20250000,
+          "total": 2430.0
+        },
+        "gpt5_nano": {
+          "input_tokens": 40500000,
+          "output_tokens": 20250000,
+          "total": 1215.0
+        }
+      },
+      "memory_storage": {
+        "gb": 1,
+        "cost_per_gb": 0.1,
+        "total": 0.1
+      },
+      "session_management": {
+        "sessions_monthly": 15000,
+        "cost": 30.0
+      },
+      "total_monthly_baseline": {
+        "gpt5": 29504.1,
+        "gpt5_mini": 19784.1,
+        "gpt5_nano": 18569.1
+      }
+    },
+    "model_comparison": [
+      {
+        "model": "gpt-5",
+        "monthly_cost": 29504.1,
+        "setup_cost": 180
+      },
+      {
+        "model": "gpt-5-mini",
+        "monthly_cost": 19784.1,
+        "setup_cost": 180
+      },
+      {
+        "model": "gpt-5-nano",
+        "monthly_cost": 18569.1,
+        "setup_cost": 180
+      }
+    ],
+    "recommendations": {
+      "optimal_model": "gpt-5-nano",
+      "monthly_estimate_at_100_sessions": 2479.6,
+      "monthly_estimate_at_1000_sessions": 37138.2,
+      "cost_optimization_tips": [
+        "Choose GPT-5-nano for substantial savings if acceptable performance.",
+        "Reduce KB retrievals by batching or improving query relevance.",
+        "Monitor and optimize token usage; concise prompts/outputs reduce costs.",
+        "Purge unused storage/old tickets to reduce GB cost.",
+        "Consider alternate session/query flows to lower API and session management costs."
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "one_time_setup": {
+      "infrastructure": 100,
+      "agents": {
+        "count": 2,
+        "cost_per_agent": 10,
+        "total": 20
+      },
+      "knowledge_bases": {
+        "count": 1,
+        "cost_per_kb": 50,
+        "total": 50
+      },
+      "tools": {
+        "count": 2,
+        "cost_per_tool": 5,
+        "total": 10
+      },
+      "integrations": {
+        "custom_count": 0,
+        "avg_cost": 0,
+        "total": 0
+      },
+      "total_setup": 180
+    },
+    "monthly_operational": {
+      "api_calls": {
+        "baseline": 45000,
+        "cost_per_call": 0.01,
+        "total": 449.0
+      },
+      "kb_retrievals": {
+        "estimated_monthly": 337500,
+        "cost_per_retrieval": 0.05,
+        "total": 16875.0
+      },
+      "token_costs": {
+        "gpt5": {
+          "input_tokens": 40500000,
+          "output_tokens": 20250000,
+          "total": 12150.0
+        },
+        "gpt5_mini": {
+          "input_tokens": 40500000,
+          "output_tokens": 20250000,
+          "total": 2430.0
+        },
+        "gpt5_nano": {
+          "input_tokens": 40500000,
+          "output_tokens": 20250000,
+          "total": 1215.0
+        }
+      },
+      "memory_storage": {
+        "gb": 1,
+        "cost_per_gb": 0.1,
+        "total": 0.1
+      },
+      "session_management": {
+        "sessions_monthly": 15000,
+        "cost": 30.0
+      },
+      "total_monthly_baseline": {
+        "gpt5": 29504.1,
+        "gpt5_mini": 19784.1,
+        "gpt5_nano": 18569.1
+      }
+    },
+    "model_comparison": [
+      {
+        "model": "gpt-5",
+        "monthly_cost": 29504.1,
+        "setup_cost": 180
+      },
+      {
+        "model": "gpt-5-mini",
+        "monthly_cost": 19784.1,
+        "setup_cost": 180
+      },
+      {
+        "model": "gpt-5-nano",
+        "monthly_cost": 18569.1,
+        "setup_cost": 180
+      }
+    ],
+    "recommendations": {
+      "optimal_model": "gpt-5-nano",
+      "monthly_estimate_at_100_sessions": 2479.6,
+      "monthly_estimate_at_1000_sessions": 37138.2,
+      "cost_optimization_tips": [
+        "Choose GPT-5-nano for substantial savings if acceptable performance.",
+        "Reduce KB retrievals by batching or improving query relevance.",
+        "Monitor and optimize token usage; concise prompts/outputs reduce costs.",
+        "Purge unused storage/old tickets to reduce GB cost.",
+        "Consider alternate session/query flows to lower API and session management costs."
+      ]
+    }
+  },
+  "test_timestamp": "2025-12-18T20:21:12.820577",
+  "test_passed": false
+}

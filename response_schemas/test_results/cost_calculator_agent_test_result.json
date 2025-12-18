@@ -1,0 +1,112 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "6944621d8c35493b7de6dfa6",
+  "test_message": "Calculate the monthly costs for this architecture: 2 agents (customer support agent, ticket routing agent), 1 knowledge base with 50 documents, 2 tools (email and Slack integration), manager-subagent pattern, complexity score 7/10. Assume 500 daily sessions with 3 queries per session.",
+  "expected_purpose": "Calculates precise costs and provides itemized pricing breakdown",
+  "timestamp": "2025-12-18T20:21:12.819704",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "one_time_setup": {
+      "infrastructure": 100,
+      "agents": {
+        "count": 2,
+        "cost_per_agent": 10,
+        "total": 20
+      },
+      "knowledge_bases": {
+        "count": 1,
+        "cost_per_kb": 50,
+        "total": 50
+      },
+      "tools": {
+        "count": 2,
+        "cost_per_tool": 5,
+        "total": 10
+      },
+      "integrations": {
+        "custom_count": 0,
+        "avg_cost": 0,
+        "total": 0
+      },
+      "total_setup": 180
+    },
+    "monthly_operational": {
+      "api_calls": {
+        "baseline": 45000,
+        "cost_per_call": 0.01,
+        "total": 449.0
+      },
+      "kb_retrievals": {
+        "estimated_monthly": 337500,
+        "cost_per_retrieval": 0.05,
+        "total": 16875.0
+      },
+      "token_costs": {
+        "gpt5": {
+          "input_tokens": 40500000,
+          "output_tokens": 20250000,
+          "total": 12150.0
+        },
+        "gpt5_mini": {
+          "input_tokens": 40500000,
+          "output_tokens": 20250000,
+          "total": 2430.0
+        },
+        "gpt5_nano": {
+          "input_tokens": 40500000,
+          "output_tokens": 20250000,
+          "total": 1215.0
+        }
+      },
+      "memory_storage": {
+        "gb": 1,
+        "cost_per_gb": 0.1,
+        "total": 0.1
+      },
+      "session_management": {
+        "sessions_monthly": 15000,
+        "cost": 30.0
+      },
+      "total_monthly_baseline": {
+        "gpt5": 29504.1,
+        "gpt5_mini": 19784.1,
+        "gpt5_nano": 18569.1
+      }
+    },
+    "model_comparison": [
+      {
+        "model": "gpt-5",
+        "monthly_cost": 29504.1,
+        "setup_cost": 180
+      },
+      {
+        "model": "gpt-5-mini",
+        "monthly_cost": 19784.1,
+        "setup_cost": 180
+      },
+      {
+        "model": "gpt-5-nano",
+        "monthly_cost": 18569.1,
+        "setup_cost": 180
+      }
+    ],
+    "recommendations": {
+      "optimal_model": "gpt-5-nano",
+      "monthly_estimate_at_100_sessions": 2479.6,
+      "monthly_estimate_at_1000_sessions": 37138.2,
+      "cost_optimization_tips": [
+        "Choose GPT-5-nano for substantial savings if acceptable performance.",
+        "Reduce KB retrievals by batching or improving query relevance.",
+        "Monitor and optimize token usage; concise prompts/outputs reduce costs.",
+        "Purge unused storage/old tickets to reduce GB cost.",
+        "Consider alternate session/query flows to lower API and session management costs."
+      ]
+    }
+  },
+  "raw_response": "{\n  \"one_time_setup\": {\n    \"infrastructure\": 100,\n    \"agents\": {\n      \"count\": 2,\n      \"cost_per_agent\": 10,\n      \"total\": 20\n    },\n    \"knowledge_bases\": {\n      \"count\": 1,\n      \"cost_per_kb\": 50,\n      \"total\": 50\n    },\n    \"tools\": {\n      \"count\": 2,\n      \"cost_per_tool\": 5,\n      \"total\": 10\n    },\n    \"integrations\": {\n      \"custom_count\": 0,\n      \"avg_cost\": 0,\n      \"total\": 0\n    },\n    \"total_setup\": 180\n  },\n  \"monthly_operational\": {\n    \"api_calls\": {\n      \"baseline\": 45000,\n      \"cost_per_call\": 0.01,\n      \"total\": 449.0\n    },\n    \"kb_retrievals\": {\n      \"estimated_monthly\": 337500,\n      \"cost_per_retrieval\": 0.05,\n      \"total\": 16875.0\n    },\n    \"token_costs\": {\n      \"gpt5\": {\n        \"input_tokens\": 40500000,\n        \"output_tokens\": 20250000,\n        \"total\": 12150.0\n      },\n      \"gpt5_mini\": {\n        \"input_tokens\": 40500000,\n        \"output_tokens\": 20250000,\n        \"total\": 2430.0\n      },\n      \"gpt5_nano\": {\n        \"input_tokens\": 40500000,\n        \"output_tokens\": 20250000,\n        \"total\": 1215.0\n      }\n    },\n    \"memory_storage\": {\n      \"gb\": 1,\n      \"cost_per_gb\": 0.10,\n      \"total\": 0.1\n    },\n    \"session_management\": {\n      \"sessions_monthly\": 15000,\n      \"cost\": 30.0\n    },\n    \"total_monthly_baseline\": {\n      \"gpt5\": 29504.1,\n      \"gpt5_mini\": 19784.1,\n      \"gpt5_nano\": 18569.1\n    }\n  },\n  \"model_comparison\": [\n    {\n      \"model\": \"gpt-5\",\n      \"monthly_cost\": 29504.1,\n      \"setup_cost\": 180\n    },\n    {\n      \"model\": \"gpt-5-mini\",\n      \"monthly_cost\": 19784.1,\n      \"setup_cost\": 180\n    },\n    {\n      \"model\": \"gpt-5-nano\",\n      \"monthly_cost\": 18569.1,\n      \"setup_cost\": 180\n    }\n  ],\n  \"recommendations\": {\n    \"optimal_model\": \"gpt-5-nano\",\n    \"monthly_estimate_at_100_sessions\": 2479.6,\n    \"monthly_estimate_at_1000_sessions\": 37138.2,\n    \"cost_optimization_tips\": [\n      \"Choose GPT-5-nano for substantial savings if acceptable performance.\",\n      \"Reduce KB retrievals by batching or improving query relevance.\",\n      \"Monitor and optimize token usage; concise prompts/outputs reduce costs.\",\n      \"Purge unused storage/old tickets to reduce GB cost.\",\n      \"Consider alternate session/query flows to lower API and session management costs.\"\n    ]\n  }\n}"
+}

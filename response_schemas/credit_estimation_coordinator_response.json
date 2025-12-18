@@ -1,0 +1,196 @@
+{
+  "agent_name": "Credit Estimation Coordinator",
+  "agent_id": "6944621cd9c1eef9bdbd3033",
+  "agent_purpose": "Coordinates and aggregates architecture design and cost calculation results",
+  "description": "Manager agent that orchestrates architecture design and cost calculation workflow",
+  "response_schema": {
+    "architecture_summary": {
+      "pattern_type": "string",
+      "description": "string"
+    },
+    "designed_agents": [
+      {
+        "name": "string",
+        "description": "string"
+      }
+    ],
+    "cost_breakdown": [
+      {
+        "item": "string",
+        "details": "string",
+        "monthly_estimate": "string"
+      }
+    ],
+    "estimated_monthly_operational_cost": "string",
+    "model_recommendations": [
+      {
+        "name": "string",
+        "rationale": "string"
+      }
+    ],
+    "optimization_suggestions": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "architecture_summary": {
+      "pattern_type": "Manager-Subagent",
+      "description": "The system employs a central Manager Agent to orchestrate conversation flow, delegate tasks, and manage context. Subagents handle domain-specific functions: knowledge base querying, email handling, and Slack integration. This scalable pattern ensures each functionality is modular and easily updatable."
+    },
+    "designed_agents": [
+      {
+        "name": "Conversation Manager Agent",
+        "description": "Orchestrates user interactions, maintains state, delegates requests to subagents, and aggregates their responses."
+      },
+      {
+        "name": "Knowledge Base Agent",
+        "description": "Handles information retrieval from structured/unstructured documents in the organization's knowledge base using embedding search and summarization."
+      },
+      {
+        "name": "Email Integration Agent",
+        "description": "Processes and generates email responses, sends notifications, and integrates with mail APIs."
+      },
+      {
+        "name": "Slack Integration Agent",
+        "description": "Manages inbound and outbound communication between the chatbot and Slack, formats messages, and leverages Slack APIs."
+      }
+    ],
+    "cost_breakdown": [
+      {
+        "item": "AI Model Inference (Conversational)",
+        "details": "500 sessions/day \u00d7 average 10 messages/session \u00d7 $0.002/message (e.g., OpenAI GPT-3.5/4-turbo-128k)",
+        "monthly_estimate": "$300"
+      },
+      {
+        "item": "Knowledge Base Embedding Search",
+        "details": "Assuming 3 queries/session \u00d7 500 sessions/day at $0.0001/query (vector DB or embedding API)",
+        "monthly_estimate": "$5"
+      },
+      {
+        "item": "Knowledge Base Document Storage",
+        "details": "10,000 documents \u00d7 average 2KB each \u00d7 $0.10/GB/month (cloud storage/VDB fee)",
+        "monthly_estimate": "$1"
+      },
+      {
+        "item": "Email Integration API",
+        "details": "Email API (e.g., Sendgrid, Outlook API); email triggered for 20% of sessions \u00d7 500 sessions/day \u00d7 $0.0005/email",
+        "monthly_estimate": "$1.50"
+      },
+      {
+        "item": "Slack API Costs",
+        "details": "Inbound & outbound Slack messages; Slack API is typically free at moderate volumes; no significant charge predicted",
+        "monthly_estimate": "$0"
+      },
+      {
+        "item": "Platform/Compute Hosting",
+        "details": "App hosting (e.g., AWS/GCP/Azure small instance or serverless); estimated for light conversational workload",
+        "monthly_estimate": "$25"
+      },
+      {
+        "item": "Observability & Logging",
+        "details": "Basic log retention (e.g., 7 days) & monitoring services",
+        "monthly_estimate": "$5"
+      }
+    ],
+    "estimated_monthly_operational_cost": "$337.50",
+    "model_recommendations": [
+      {
+        "name": "OpenAI GPT-3.5 Turbo/4 Turbo (128K)",
+        "rationale": "Balances quality and cost for general conversational support; supports extended context for multi-turn sessions."
+      },
+      {
+        "name": "Open-source LLM (e.g., Llama-2, Mistral) hosted on cloud",
+        "rationale": "Consider for cost reduction if capable of meeting support requirements and self-hosting is feasible."
+      }
+    ],
+    "optimization_suggestions": [
+      "Monitor message token utilization and session length; tune prompt length to minimize inference cost.",
+      "Cache frequent knowledge base queries to reduce API/VDB consumption.",
+      "Evaluate open-source LLMs for backend inference if usage significantly increases.",
+      "Refine when to trigger email to reduce API costs\u2014only escalate when strictly necessary.",
+      "Audit message routing logic to Slack to avoid redundant notifications."
+    ]
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "architecture_summary": {
+      "pattern_type": "Manager-Subagent",
+      "description": "The system employs a central Manager Agent to orchestrate conversation flow, delegate tasks, and manage context. Subagents handle domain-specific functions: knowledge base querying, email handling, and Slack integration. This scalable pattern ensures each functionality is modular and easily updatable."
+    },
+    "designed_agents": [
+      {
+        "name": "Conversation Manager Agent",
+        "description": "Orchestrates user interactions, maintains state, delegates requests to subagents, and aggregates their responses."
+      },
+      {
+        "name": "Knowledge Base Agent",
+        "description": "Handles information retrieval from structured/unstructured documents in the organization's knowledge base using embedding search and summarization."
+      },
+      {
+        "name": "Email Integration Agent",
+        "description": "Processes and generates email responses, sends notifications, and integrates with mail APIs."
+      },
+      {
+        "name": "Slack Integration Agent",
+        "description": "Manages inbound and outbound communication between the chatbot and Slack, formats messages, and leverages Slack APIs."
+      }
+    ],
+    "cost_breakdown": [
+      {
+        "item": "AI Model Inference (Conversational)",
+        "details": "500 sessions/day \u00d7 average 10 messages/session \u00d7 $0.002/message (e.g., OpenAI GPT-3.5/4-turbo-128k)",
+        "monthly_estimate": "$300"
+      },
+      {
+        "item": "Knowledge Base Embedding Search",
+        "details": "Assuming 3 queries/session \u00d7 500 sessions/day at $0.0001/query (vector DB or embedding API)",
+        "monthly_estimate": "$5"
+      },
+      {
+        "item": "Knowledge Base Document Storage",
+        "details": "10,000 documents \u00d7 average 2KB each \u00d7 $0.10/GB/month (cloud storage/VDB fee)",
+        "monthly_estimate": "$1"
+      },
+      {
+        "item": "Email Integration API",
+        "details": "Email API (e.g., Sendgrid, Outlook API); email triggered for 20% of sessions \u00d7 500 sessions/day \u00d7 $0.0005/email",
+        "monthly_estimate": "$1.50"
+      },
+      {
+        "item": "Slack API Costs",
+        "details": "Inbound & outbound Slack messages; Slack API is typically free at moderate volumes; no significant charge predicted",
+        "monthly_estimate": "$0"
+      },
+      {
+        "item": "Platform/Compute Hosting",
+        "details": "App hosting (e.g., AWS/GCP/Azure small instance or serverless); estimated for light conversational workload",
+        "monthly_estimate": "$25"
+      },
+      {
+        "item": "Observability & Logging",
+        "details": "Basic log retention (e.g., 7 days) & monitoring services",
+        "monthly_estimate": "$5"
+      }
+    ],
+    "estimated_monthly_operational_cost": "$337.50",
+    "model_recommendations": [
+      {
+        "name": "OpenAI GPT-3.5 Turbo/4 Turbo (128K)",
+        "rationale": "Balances quality and cost for general conversational support; supports extended context for multi-turn sessions."
+      },
+      {
+        "name": "Open-source LLM (e.g., Llama-2, Mistral) hosted on cloud",
+        "rationale": "Consider for cost reduction if capable of meeting support requirements and self-hosting is feasible."
+      }
+    ],
+    "optimization_suggestions": [
+      "Monitor message token utilization and session length; tune prompt length to minimize inference cost.",
+      "Cache frequent knowledge base queries to reduce API/VDB consumption.",
+      "Evaluate open-source LLMs for backend inference if usage significantly increases.",
+      "Refine when to trigger email to reduce API costs\u2014only escalate when strictly necessary.",
+      "Audit message routing logic to Slack to avoid redundant notifications."
+    ]
+  },
+  "test_timestamp": "2025-12-18T20:21:31.065931",
+  "test_passed": false
+}

@@ -1,0 +1,99 @@
+{
+  "agent_name": "Architecture Designer Agent",
+  "agent_id": "6944621dd9c1eef9bdbd3034",
+  "agent_purpose": "Analyzes requirements and designs optimal agent architecture",
+  "description": "Sub-agent that analyzes problem statements and designs optimal Lyzr architecture",
+  "response_schema": {
+    "pattern": "string",
+    "pattern_reasoning": "string",
+    "complexity_score": "number",
+    "agents": [
+      {
+        "name": "string",
+        "role": "string",
+        "description": "string",
+        "tools_needed": [
+          "string"
+        ],
+        "requires_kb": "boolean",
+        "kb_size_estimate": "string"
+      }
+    ],
+    "integrations": [
+      "string"
+    ],
+    "total_agents_needed": "number",
+    "kb_components": [
+      {
+        "type": "string",
+        "estimated_documents": "number",
+        "purpose": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "pattern": "single",
+    "pattern_reasoning": "The use case involves a customer support chatbot that must reference a fixed-size knowledge base (50 company documents), send emails, and post notifications to Slack. The workflows are straightforward\u2014search knowledge base, craft response, send via email, and notify on Slack\u2014without requiring complex, multi-step coordination between multiple specialized agents. A single agent pattern is optimal for lower operational complexity, easier scaling for up to 500 sessions daily, and cost-effectiveness.",
+    "complexity_score": 5,
+    "agents": [
+      {
+        "name": "CustomerSupportBot",
+        "role": "AI-powered customer support chatbot handling user inquiries via chat interface.",
+        "description": "Receives user queries, retrieves relevant information from the company knowledge base, composes responses, sends email replies, and posts notifications on Slack.",
+        "tools_needed": [
+          "KnowledgeBaseRetriever (RAI enabled)",
+          "EmailSender",
+          "SlackNotifier"
+        ],
+        "requires_kb": true,
+        "kb_size_estimate": "50 documents"
+      }
+    ],
+    "integrations": [
+      "Email API (e.g., SendGrid, SMTP)",
+      "Slack API"
+    ],
+    "total_agents_needed": 1,
+    "kb_components": [
+      {
+        "type": "RAI (Retrieval Augmented Index)",
+        "estimated_documents": 50,
+        "purpose": "Provide accurate, contextually-relevant responses to support queries by leveraging existing company documentation."
+      }
+    ]
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "pattern": "single",
+    "pattern_reasoning": "The use case involves a customer support chatbot that must reference a fixed-size knowledge base (50 company documents), send emails, and post notifications to Slack. The workflows are straightforward\u2014search knowledge base, craft response, send via email, and notify on Slack\u2014without requiring complex, multi-step coordination between multiple specialized agents. A single agent pattern is optimal for lower operational complexity, easier scaling for up to 500 sessions daily, and cost-effectiveness.",
+    "complexity_score": 5,
+    "agents": [
+      {
+        "name": "CustomerSupportBot",
+        "role": "AI-powered customer support chatbot handling user inquiries via chat interface.",
+        "description": "Receives user queries, retrieves relevant information from the company knowledge base, composes responses, sends email replies, and posts notifications on Slack.",
+        "tools_needed": [
+          "KnowledgeBaseRetriever (RAI enabled)",
+          "EmailSender",
+          "SlackNotifier"
+        ],
+        "requires_kb": true,
+        "kb_size_estimate": "50 documents"
+      }
+    ],
+    "integrations": [
+      "Email API (e.g., SendGrid, SMTP)",
+      "Slack API"
+    ],
+    "total_agents_needed": 1,
+    "kb_components": [
+      {
+        "type": "RAI (Retrieval Augmented Index)",
+        "estimated_documents": 50,
+        "purpose": "Provide accurate, contextually-relevant responses to support queries by leveraging existing company documentation."
+      }
+    ]
+  },
+  "test_timestamp": "2025-12-18T20:21:04.821968",
+  "test_passed": false
+}
